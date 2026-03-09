@@ -15,4 +15,9 @@
     <ProjectReference Include="..\SmartClinic.Domain\SmartClinic.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Interface\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>
