@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="../SmartClinic.Web/SmartClinic.Web/SmartClinic.Web.csproj" />
+  <Project Path="SmartClinic.API/SmartClinic.API.csproj" Id="7c596d95-d580-4d45-8fdc-d09963b9486e" />
+  <Project Path="SmartClinic.Application/SmartClinic.Application.csproj" Id="89874ad9-aee0-460b-a555-3d3f9c7d339b" />
+  <Project Path="SmartClinic.Domain/SmartClinic.Domain.csproj" Id="54d0558c-b9ce-4f97-89f3-c8ca9122c757" />
+  <Project Path="SmartClinic.Infrastructure/SmartClinic.Infrastructure.csproj" Id="6d8f2430-66fc-4c55-b42a-f6361943221f" />
+</Solution>
