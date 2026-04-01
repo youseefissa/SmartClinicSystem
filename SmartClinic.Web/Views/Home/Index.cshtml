@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold text-primary">🏥 SmartClinic</h1>
+    <p class="lead text-muted">نظام إدارة العيادة الذكي</p>
+    <hr class="my-4" />
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-4 mb-3">👨‍⚕️</div>
+                <h5 class="card-title">الدكاترة</h5>
+                <a asp-controller="Doctors" asp-action="Index" class="btn btn-primary mt-2">عرض</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-4 mb-3">🏥</div>
+                <h5 class="card-title">المرضى</h5>
+                <a asp-controller="Patients" asp-action="Index" class="btn btn-primary mt-2">عرض</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-4 mb-3">📅</div>
+                <h5 class="card-title">المواعيد</h5>
+                <a asp-controller="Appointments" asp-action="Index" class="btn btn-primary mt-2">عرض</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-4 mb-3">🔬</div>
+                <h5 class="card-title">التخصصات</h5>
+                <a asp-controller="Specialties" asp-action="Index" class="btn btn-primary mt-2">عرض</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@model List<SmartClinic.Web.Models.PatientViewModel>
+@{
+    ViewData["Title"] = "المرضى";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">🏥 المرضى</h2>
+    <a asp-action="Create" class="btn btn-primary">+ إضافة مريض</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>الهاتف</th>
+                    <th>العنوان</th>
+                    <th>تاريخ الميلاد</th>
+                    <th>العمليات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var patient in Model)
+                {
+                    <tr>
+                        <td>@patient.FullName</td>
+                        <td>@patient.PhoneNumber</td>
+                        <td>@patient.Address</td>
+                        <td>@patient.DateOfBirth.ToShortDateString()</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-sm btn-warning">تعديل</a>
+                            <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-sm btn-danger">حذف</a>
+                        </td>
+                    </tr>
+                    <a asp-controller="Rag"
+                       asp-action="Suggest"
+                       asp-route-patientId="@patient.Id"
+                       class="btn btn-sm btn-info">
+                        🔍 تاريخ طبي
+                    </a>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

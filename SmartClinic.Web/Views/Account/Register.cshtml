@@ -1,0 +1,38 @@
+﻿@model SmartClinic.Web.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "حساب جديد";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">🏥 تسجيل حساب جديد</h4>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">الاسم</label>
+                        <input asp-for="FullName" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الايميل</label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الباسورد</label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">تسجيل</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a asp-action="Login">لديك حساب؟ سجل دخول</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

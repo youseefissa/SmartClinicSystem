@@ -1,0 +1,75 @@
+﻿@model SmartClinic.Web.Models.AI.PrescriptionSummaryViewModel
+@{
+    ViewData["Title"] = "ملخص الوصفة الطبية";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">🤖 ملخص ذكي للزيارة</h2>
+        <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-secondary">← العودة</a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    else
+    {
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white"><h6 class="mb-0">📋 بيانات الزيارة</h6></div>
+                    <div class="card-body">
+                        <table class="table table-borderless mb-0">
+                            <tr><td class="text-muted fw-semibold">المريض</td><td>@Model.PatientName</td></tr>
+                            <tr><td class="text-muted fw-semibold">الطبيب</td><td>@Model.DoctorName</td></tr>
+                            <tr><td class="text-muted fw-semibold">التاريخ</td><td>@Model.AppointmentDate?.ToString("yyyy-MM-dd")</td></tr>
+                            <tr><td class="text-muted fw-semibold">التشخيص</td><td>@Model.DiagnosisDescription</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-info text-white"><h6 class="mb-0">💊 الأدوية</h6></div>
+                    <div class="card-body">
+                        @if (Model.Medications.Any())
+                        {
+                            <ul class="list-unstyled mb-0">
+                                @foreach (var med in Model.Medications)
+                                {
+                                    <li class="mb-2"><span class="badge bg-info text-dark me-2">💊</span>@med</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+
+                            <p class="text-muted">لا توجد أدوية</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-success text-white d-flex align-items-center gap-2">
+                <span>✨</span>
+                <h6 class="mb-0">الملخص الذكي - Claude AI</h6>
+                <span class="ms-auto badge bg-light text-dark">@Model.GeneratedAt.ToString("HH:mm - yyyy/MM/dd")</span>
+            </div>
+            <div class="card-body">
+                <div class="p-3 bg-light rounded" style="line-height:2; font-size:1.05rem; direction:rtl;">
+                    @Model.AiSummary
+                </div>
+            </div>
+            <div class="card-footer text-muted small">
+                ⚠️ هذا الملخص للمساعدة فقط ولا يُغني عن المراجعة الطبية.
+            </div>
+        </div>
+
+        <div class="mt-3 text-end">
+            <button onclick="window.print()" class="btn btn-outline-primary">🖨️ طباعة</button>
+        </div>
+    }
+</div>

@@ -1,0 +1,44 @@
+﻿@model List<SmartClinic.Web.Models.AppointmentViewModel>
+@{
+    ViewData["Title"] = "المواعيد";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">📅 المواعيد</h2>
+    <a asp-action="Create" class="btn btn-primary">+ إضافة موعد</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>المريض</th>
+                    <th>الدكتور</th>
+                    <th>العمليات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model)
+                {
+                    <tr>
+                        <td>@appointment.AppointmentDate.ToShortDateString()</td>
+                        <td>@appointment.PatientId</td>
+                        <td>@appointment.DoctorId</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@appointment.Id" class="btn btn-sm btn-warning">تعديل</a>
+                            <a asp-action="Delete" asp-route-id="@appointment.Id" class="btn btn-sm btn-danger">حذف</a>
+                            <a asp-controller="AiSummary"
+                               asp-action="Prescription"
+                               asp-route-appointmentId="@appointment.Id"
+                               class="btn btn-sm btn-success">
+                                ✨ ملخص ذكي
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+﻿@model SmartClinic.Web.Models.AI.RagResponseViewModel
+@{
+    ViewData["Title"] = "تحليل التاريخ الطبي";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">🔍 تحليل التاريخ الطبي</h2>
+        <a asp-controller="Patients" asp-action="Index" class="btn btn-outline-secondary">← العودة</a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form asp-action="Suggest" method="post">
+                <input type="hidden" name="PatientId" value="@Model.PatientId" />
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">الأعراض الحالية</label>
+                        <input type="text" name="CurrentSymptoms" class="form-control form-control-lg"
+                               placeholder="مثال: صداع شديد وحرارة"
+                               value="@Model.CurrentSymptoms" />
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            🤖 ابحث في التاريخ الطبي
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @if (Model.AiSuggestion != null)
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">✨ اقتراح Claude AI</h6>
+            </div>
+            <div class="card-body">
+                <div class="p-3 bg-light rounded" style="line-height:2; direction:rtl;">
+                    @Model.AiSuggestion
+                </div>
+            </div>
+        </div>
+
+        @if (Model.SimilarVisits.Any())
+        {
+            <h5 class="fw-bold mb-3">📋 زيارات سابقة مشابهة</h5>
+            <div class="row">
+                @foreach (var visit in Model.SimilarVisits)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>@visit.AppointmentDate?.ToString("yyyy-MM-dd")</span>
+                                <span class="badge bg-@(visit.SimilarityScore > 50 ? "danger" : visit.SimilarityScore > 20 ? "warning" : "secondary")">
+                                    @visit.SimilarityScore%
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>التشخيص:</strong> @visit.Diagnosis</p>
+                                @if (visit.Medications.Any())
+                                {
+                                    <p><strong>الأدوية:</strong></p>
+                                    <ul class="list-unstyled">
+                                        @foreach (var med in visit.Medications)
+                                        {
+                                            <li><span class="badge bg-info text-dark me-1">💊</span>@med</li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">لا توجد زيارات سابقة مشابهة.</div>
+        }
+    }
+</div>
